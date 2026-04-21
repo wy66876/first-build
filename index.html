@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务管理系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部区域 -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <span>任务管理系统</span>
+            </div>
+            <div class="header-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索任务、项目或成员...">
+                </div>
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i>
+                    新建任务
+                </button>
+            </div>
+        </header>
+        
+        <!-- 导航区域 -->
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item active">仪表板</li>
+                <li class="nav-item">我的任务</li>
+                <li class="nav-item">项目</li>
+                <li class="nav-item">日历</li>
+                <li class="nav-item">设置</li>
+            </ul>
+        </nav>
+        
+        <!-- 主内容区 -->
+        <main>
+            <div class="main-content">
+                <!-- 数据卡片区 -->
+                <section class="cards-section">
+                    <h2 class="section-title">数据概览</h2>
+                    <div class="cards-container">
+                        <div class="card card-todo">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">今日待办</div>
+                                    <div class="card-value">8</div>
+                                    <div class="card-change">较昨日 +2</div>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card card-completed">
+                            <div class="card-header">
+                                <div>
+                                    <div class="card-title">已完成任务</div>
+                                    <div class="card-value">24</div>
+                                    <div class="card-change">本周 +5</div>
+                                </div>
+                                <div class="card-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 任务列表区 -->
+                <section class="tasks-section">
+                    <div class="tasks-header">
+                        <h2 class="section-title">任务列表</h2>
+                        <select class="tasks-filter">
+                            <option>全部任务</option>
+                            <option>进行中</option>
+                            <option>已完成</option>
+                        </select>
+                    </div>
+                    
+                    <ul class="task-list">
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">完成项目需求文档</div>
+                                <div class="task-date">截止：2024-12-15</div>
+                            </div>
+                            <span class="task-status status-ongoing">进行中</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">设计评审会议准备</div>
+                                <div class="task-date">截止：2024-12-10</div>
+                            </div>
+                            <span class="task-status status-completed">已完成</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">开发周报编写</div>
+                                <div class="task-date">截止：2024-12-08</div>
+                            </div>
+                            <span class="task-status status-completed">已完成</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">系统性能优化</div>
+                                <div class="task-date">截止：2024-12-20</div>
+                            </div>
+                            <span class="task-status status-ongoing">进行中</span>
+                        </li>
+                        <li class="task-item">
+                            <div class="task-info">
+                                <div class="task-name">团队技术分享会</div>
+                                <div class="task-date">截止：2024-12-12</div>
+                            </div>
+                            <span class="task-status status-ongoing">进行中</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            
+            <!-- 附加信息模块 -->
+            <aside class="sidebar">
+                <section class="schedule-section">
+                    <h2 class="section-title">今日日程</h2>
+                    <ul class="schedule-list">
+                        <li class="schedule-item">
+                            <div class="schedule-time">09:00 - 10:00</div>
+                            <div class="schedule-title">晨会</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">11:00 - 12:00</div>
+                            <div class="schedule-title">产品需求评审</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">14:00 - 15:30</div>
+                            <div class="schedule-title">开发进度同步会</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">16:00 - 17:00</div>
+                            <div class="schedule-title">代码审查</div>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </main>
+        
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2024 任务管理系统. 保留所有权利.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 导航交互
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const taskItems = document.querySelectorAll('.task-item');
+            const newTaskBtn = document.querySelector('.btn-primary');
+            const searchInput = document.querySelector('.search-box input');
+            
+            // 导航点击效果
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 任务项点击效果
+            taskItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    taskItems.forEach(task => task.style.backgroundColor = '');
+                    this.style.backgroundColor = '#f0f9ff';
+                });
+            });
+            
+            // 新建任务按钮点击
+            newTaskBtn.addEventListener('click', function() {
+                alert('新建任务功能即将打开...');
+            });
+            
+            // 搜索框聚焦效果
+            searchInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
